@@ -30,6 +30,3 @@ crashlytics-build.properties
 .vscode/
 .idea/
 .DS_Store
-Assets/
-Packages/
-ProjectSettings/
