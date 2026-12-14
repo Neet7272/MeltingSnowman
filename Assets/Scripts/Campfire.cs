@@ -1,17 +1,9 @@
-using UnityEngine;
-
-// DECREASES: kamp ateşine değince kardan adam erir, ateş de söner.
-public class Campfire : MonoBehaviour
+// CHILD CLASS: ateş kardan adamı eritir.
+public class Campfire : WinterItem
 {
-    [SerializeField] private float meltAmount = 30f;
-
-    void OnTriggerEnter(Collider other)
+    protected override void Apply(Snowman snowman)
     {
-        Snowman snowman = other.GetComponent<Snowman>();
-        if (snowman != null)
-        {
-            snowman.Melt(meltAmount);
-            Destroy(gameObject); // ateş bir kere yakar, sonra söner
-        }
+        base.Apply(snowman);     // önce base class'ın mesajı yazılır
+        snowman.Melt(amount);
     }
 }

@@ -1,17 +1,8 @@
-using UnityEngine;
-
-// INCREASES: kar yığınına değince kardan adam tekrar soğur.
-public class SnowPile : MonoBehaviour
+// CHILD CLASS: kar yığını kardan adamı soğutur.
+public class SnowPile : WinterItem
 {
-    [SerializeField] private float coldAmount = 25f;
-
-    void OnTriggerEnter(Collider other)
+    protected override void Apply(Snowman snowman)
     {
-        Snowman snowman = other.GetComponent<Snowman>();
-        if (snowman != null)
-        {
-            snowman.Refreeze(coldAmount);
-            Destroy(gameObject); // yığın bir kere kullanılır
-        }
+        snowman.Refreeze(amount);
     }
 }
